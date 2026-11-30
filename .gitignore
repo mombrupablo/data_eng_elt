@@ -2,3 +2,7 @@ venv/
 __pycache__/
 .env
 logs/
+data/
+dbt/logs/
+dbt/youtube_stats/logs/
+docker/

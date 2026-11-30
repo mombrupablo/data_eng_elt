@@ -1,15 +1,20 @@
 import requests
-from dotenv import load_dotenv
-import os
 from datetime import date
 import json
+from dotenv import load_dotenv
+import os
+import pandas as pd
 
 load_dotenv(dotenv_path="./.env")
 API_KEY = os.getenv("API_KEY")
-CHANNEL_HANDLE = "MrBeast"
+CHANNEL_HANDLE = os.getenv("CHANNEL_HANDLE")
 MAX_RESULTS = 50
+# API_KEY = Variable.get("API_KEY")
+# CHANNEL_HANDLE = Variable.get("CHANNEL_HANDLE")
+# MAX_RESULTS = 50
 
 
+# @task
 def get_playlist_id():
     try:
         url = f"https://youtube.googleapis.com/youtube/v3/channels?part=contentDetails&forHandle={CHANNEL_HANDLE}&key={API_KEY}"
@@ -25,6 +30,7 @@ def get_playlist_id():
         raise e
 
 
+# @task
 def get_video_ids(playlist_id):
     video_ids = []
     page_token = None
@@ -58,6 +64,7 @@ def get_video_ids(playlist_id):
         raise e
 
 
+# @task
 def get_video_data(video_ids):
     extracted_data = []
 
@@ -96,6 +103,7 @@ def get_video_data(video_ids):
         raise e
 
 
+# @task
 def save_to_json(extracted_data):
     file_path = f"./data/youtube_data_{date.today()}.json"
     with open(file_path, "w", encoding="utf-8") as json_outfile:
@@ -103,8 +111,17 @@ def save_to_json(extracted_data):
     print("Json file successfuly written")
 
 
-if __name__ == "__main__":
-    playlist_id = get_playlist_id()
-    video_ids = get_video_ids(playlist_id)
-    video_data = get_video_data(video_ids)
-    save_to_json(video_data)
+# @task
+def save_to_csv(extracted_data):
+    # This function is to save the data as a csv file to be used as a dbt seed.
+    file_path = f"./dbt/youtube_stats/seeds/youtube_data_{date.today()}.csv"
+    stats_df = pd.DataFrame(extracted_data)
+    stats_df.to_csv(file_path, index=False)
+
+
+# if __name__ == "__main__":
+#     playlist_id = get_playlist_id()
+#     video_ids = get_video_ids(playlist_id)
+#     video_data = get_video_data(video_ids)
+#     save_to_json(video_data)
+#     save_to_csv(video_data)

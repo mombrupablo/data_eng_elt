@@ -1,0 +1,13 @@
+checks for yt_api:
+    - missing_count("Video_ID") = 0
+    - duplicate_count("Video_ID") = 0
+
+    - likes_count_greater_than_vid_views = 0:
+        name: Checks that Likes count is greater than Video views
+        likes_count_greater_than_vid_views query:
+            SELECT COUNT(*) FROM core.yt_api AS a WHERE a."Likes_Count" > a."Video_Views" 
+    
+    - comments_count_greater_than_vid_views = 0:
+        name: Checks that Comments count is greater than Video views
+        comments_count_greater_than_vid_views query:
+            SELECT COUNT(*) FROM core.yt_api AS a WHERE a."Comments_Count" > a."Video_Views" 
