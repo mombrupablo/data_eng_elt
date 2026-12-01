@@ -43,6 +43,7 @@ jobs:
         runs-on: ubuntu-latest
         needs: build-and-push-image
         env:
+            COMPOSE_ENV_FILES: ""
             AIRFLOW_WWW_USER_USERNAME: ${{ secrets.AIRFLOW_WWW_USER_USERNAME }}
             AIRFLOW_WWW_USER_PASSWORD: ${{ secrets.AIRFLOW_WWW_USER_PASSWORD }}
             FERNET_KEY: ${{ secrets.FERNET_KEY }}
