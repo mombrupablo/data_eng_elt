@@ -76,7 +76,7 @@ jobs:
                 files: |
                     dags/**
                     include/**
-                    docker_compose.yml
+                    docker-compose.yaml
             - name: Set up docker compose
               if: steps.changed-files-tests.outputs.any_changed == 'true'
               run: docker compose up -d
