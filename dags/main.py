@@ -35,7 +35,7 @@ default_args = {
 with DAG(
     dag_id="fetch_data_from_youtube",
     default_args=default_args,
-    description="DAG fetch youtube data through the API",
+    description="DAG to fetch youtube data through the API",
     schedule="0 14 * * *",
     catchup=False
 ) as dag_fetch:
