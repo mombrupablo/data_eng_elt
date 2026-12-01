@@ -80,7 +80,7 @@ with DAG(
 with DAG(
     dag_id="check_data_quality",
     default_args=default_args,
-    description="DAG to execute quality check on the youtube data in potgresql db",
+    description="DAG to check the quality on the youtube data in potgresql db",
     schedule=None,  # "0 16 * * *",
     catchup=False
 ) as dag_quality:
