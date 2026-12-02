@@ -101,7 +101,7 @@ jobs:
               if: failure()  # Solo se ejecuta si el paso de docker compose falla
               run: |
                     docker compose ps
-                    docker inspect --format='{{json .State.Health}}' $(docker compose ps -q postgres)
+                    docker inspect --format='{{json .State.Health}}' $(docker compose ps -q airflow-init)
             - name: Run unit and integration tests
               if: steps.changed-files-tests.outputs.any_changed == 'true'
               run: docker exec -t airflow-worker sh -c "pytest tests/ -v"
