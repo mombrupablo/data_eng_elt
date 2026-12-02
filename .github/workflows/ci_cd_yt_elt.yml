@@ -82,14 +82,20 @@ jobs:
             - name: Set up docker compose
               if: steps.changed-files-tests.outputs.any_changed == 'true'
               run: |
-                    echo "POSTGRES_USER=${{ vars.POSTGRES_CONN_USERNAME }}" >> .env
-                    echo "POSTGRES_PASSWORD=${{ vars.POSTGRES_CONN_PASSWORD }}" >> .env
+                    echo "POSTGRES_CONN_USERNAME=${{ vars.POSTGRES_CONN_USERNAME }}" >> .env
+                    echo "POSTGRES_CONN_PASSWORD=${{ vars.POSTGRES_CONN_PASSWORD }}" >> .env
+                    echo "POSTGRES_CONN_HOST=${{ vars.POSTGRES_CONN_HOST }}" >> .env
+                    echo "POSTGRES_CONN_PORT=${{ vars.POSTGRES_CONN_PORT }}" >> .env
+
+                    echo "POSTGRES_USER=${{ vars.METADATA_DATABASE_USERNAME }}" >> .env
+                    echo "POSTGRES_PASSWORD=${{ vars.METADATA_DATABASE_PASSWORD }}" >> .env
                     echo "POSTGRES_DB=${{ vars.METADATA_DATABASE_NAME }}" >> .env
+
+                    echo "METADATA_DATABASE_USERNAME=${{ vars.METADATA_DATABASE_USERNAME }}" >> .env
+                    echo "METADATA_DATABASE_PASSWORD=${{ vars.METADATA_DATABASE_PASSWORD }}" >> .env
+                    echo "METADATA_DATABASE_NAME=${{ vars.METADATA_DATABASE_NAME }}" >> .env
                     echo "AIRFLOW_UID=${{ vars.AIRFLOW_UID }}" >> .env
-                    
-                    echo "API_KEY=${{ vars.API_KEY }}" >> .env
-                    echo "FERNET_KEY=${{ vars.FERNET_KEY }}" >> .env
-                    
+
                     docker compose up -d
             - name: View Logs on Failure
               if: failure()  # Solo se ejecuta si el paso de docker compose falla
