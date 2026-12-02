@@ -36,7 +36,7 @@ jobs:
               if: steps.changed-files-build.outputs.any_changed == 'true'
               run:
                 docker buildx build --push \
-                 --tag ${{ vars.DOCKERHUB_NAMESPACE }}/${{ vars.DOCKERHUB_REPOSITORY }}:latest \
+                 --tag ${{ vars.DOCKERHUB_NAMESPACE }}/${{ vars.DOCKERHUB_REPOSITORY }}:${{ vars.IMAGE_TAG }} \
                  --tag ${{ vars.DOCKERHUB_NAMESPACE }}/${{ vars.DOCKERHUB_REPOSITORY }}:${{ github.sha }} \
                  .
     unit-integration-and-e2e-tests:
@@ -66,7 +66,7 @@ jobs:
             DOCKERHUB_NAMESPACE: ${{ vars.DOCKERHUB_NAMESPACE }}
             DOCKERHUB_REPOSITORY: ${{ vars.DOCKERHUB_REPOSITORY }}
             DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
-            # IMAGE_TAG: ${{ vars.IMAGE_TAG }}
+            IMAGE_TAG: ${{ vars.IMAGE_TAG }}
         steps:
             - name: Checkout code
               uses: actions/checkout@v4
