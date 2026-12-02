@@ -67,6 +67,7 @@ jobs:
             DOCKERHUB_REPOSITORY: ${{ vars.DOCKERHUB_REPOSITORY }}
             DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
             IMAGE_TAG: ${{ vars.IMAGE_TAG }}
+            POSTGRES_HOST_AUTH_METHOD: trust
         steps:
             - name: Checkout code
               uses: actions/checkout@v4
