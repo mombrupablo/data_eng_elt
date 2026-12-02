@@ -45,21 +45,22 @@ jobs:
         env:
             AIRFLOW_WWW_USER_USERNAME: ${{ secrets.AIRFLOW_WWW_USER_USERNAME }}
             AIRFLOW_WWW_USER_PASSWORD: ${{ secrets.AIRFLOW_WWW_USER_PASSWORD }}
-            FERNET_KEY: ${{ secrets.FERNET_KEY }}
-            API_KEY: ${{ secrets.API_KEY }}
+            FERNET_KEY: ${{ vars.FERNET_KEY }}
+            API_KEY: ${{ vars.API_KEY }}
             CELERY_BACKEND_NAME: ${{ secrets.CELERY_BACKEND_NAME }}
             CELERY_BACKEND_USERNAME: ${{ secrets.CELERY_BACKEND_USERNAME }}
             CELERY_BACKEND_PASSWORD: ${{ secrets.CELERY_BACKEND_PASSWORD }}
-            ELT_DATABASE_NAME: ${{ secrets.ELT_DATABASE_NAME }}
-            ELT_DATABASE_USERNAME: ${{ secrets.ELT_DATABASE_USERNAME }}
-            ELT_DATABASE_PASSWORD: ${{ secrets.ELT_DATABASE_PASSWORD }}
-            POSTGRES_USERNAME: ${{ secrets.POSTGRES_CONN_USERNAME }}
-            POSTGRES_PASSWORD: ${{ secrets.POSTGRES_CONN_PASSWORD }}
-            POSTGRES_CONN_HOST: ${{ secrets.POSTGRES_CONN_HOST }}
-            POSTGRES_CONN_PORT: ${{ secrets.POSTGRES_CONN_PORT }}
-            METADATA_DATABASE_NAME: ${{ secrets.METADATA_DATABASE_NAME }}
-            METADATA_DATABASE_USERNAME: ${{ secrets.METADATA_DATABASE_USERNAME }}
-            METADATA_DATABASE_PASSWORD: ${{ secrets.METADATA_DATABASE_PASSWORD }}
+            ELT_DATABASE_NAME: ${{ vars.ELT_DATABASE_NAME }}
+            ELT_DATABASE_USERNAME: ${{ vars.ELT_DATABASE_USERNAME }}
+            ELT_DATABASE_PASSWORD: ${{ vars.ELT_DATABASE_PASSWORD }}
+            POSTGRES_DB: ${{ vars.METADATA_DATABASE_NAME }}
+            POSTGRES_USERNAME: ${{ vars.METADATA_DATABASE_USERNAME }}
+            POSTGRES_PASSWORD: ${{ vars.METADATA_DATABASE_PASSWORD }}
+            POSTGRES_CONN_HOST: ${{ vars.POSTGRES_CONN_HOST }}
+            POSTGRES_CONN_PORT: ${{ vars.POSTGRES_CONN_PORT }}
+            METADATA_DATABASE_NAME: ${{ vars.METADATA_DATABASE_NAME }}
+            METADATA_DATABASE_USERNAME: ${{ vars.METADATA_DATABASE_USERNAME }}
+            METADATA_DATABASE_PASSWORD: ${{ vars.METADATA_DATABASE_PASSWORD }}
             DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
             AIRFLOW_UID: ${{ vars.AIRFLOW_UID }}
             CHANNEL_HANDLE: ${{ vars.CHANNEL_HANDLE }}
@@ -67,7 +68,6 @@ jobs:
             DOCKERHUB_REPOSITORY: ${{ vars.DOCKERHUB_REPOSITORY }}
             DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
             IMAGE_TAG: ${{ vars.IMAGE_TAG }}
-            POSTGRES_HOST_AUTH_METHOD: trust
         steps:
             - name: Checkout code
               uses: actions/checkout@v4
@@ -84,7 +84,7 @@ jobs:
               run: |
                     touch .env 
                     docker compose up -d
-            - name: View Airflow Init Logs on Failure
+            - name: View Logs on Failure
               if: failure()  # Solo se ejecuta si el paso de docker compose falla
               run: docker compose logs postgres
             - name: Run unit and integration tests
