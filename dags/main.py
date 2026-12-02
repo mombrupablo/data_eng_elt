@@ -59,7 +59,7 @@ with DAG(
 with DAG(
     dag_id="update_data_into_postgres_db",
     default_args=default_args,
-    description="DAG to insert update the youtube data in the postgresql db",
+    description="DAG to insert and update the youtube data in the postgresql db",
     schedule=None,  # "0 15 * * *",
     catchup=False
 ) as dag_update:
