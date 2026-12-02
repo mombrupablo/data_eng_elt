@@ -83,6 +83,9 @@ jobs:
               run: |
                     touch .env 
                     docker compose up -d
+            - name: View Airflow Init Logs on Failure
+              if: failure()  # Solo se ejecuta si el paso de docker compose falla
+              run: docker compose logs airflow-init
             - name: Run unit and integration tests
               if: steps.changed-files-tests.outputs.any_changed == 'true'
               run: docker exec -t airflow-worker sh -c "pytest tests/ -v"
