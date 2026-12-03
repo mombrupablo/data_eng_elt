@@ -87,6 +87,10 @@ jobs:
           if: always()
           run: docker compose logs postgres
 
+        - name: Check airflow-init Logs
+          if: always()
+          run: docker compose logs airflow-init
+
         - name: Run Unit and Integration Tests
           if: steps.changed-files-tests.outputs.any_changed == 'true' || github.event_name == 'workflow_dispatch'
           run: docker exec -t airflow-worker sh -c "pytest tests/ -v"
